@@ -1,0 +1,122 @@
+# 專案重構規劃
+
+## 建議的資料夾結構
+
+```
+baseball_training_system/
+│
+├── main.py                          # 主程式入口
+├── config.py                        # 配置文件(API keys, 資料庫連線等)
+├── requirements.txt                 # 依賴套件列表
+│
+├── database/                        # 資料庫層
+│   ├── __init__.py
+│   ├── base_db.py                  # 資料庫抽象基類
+│   ├── mongodb_handler.py          # MongoDB實現
+│   └── firebase_handler.py         # Firebase實現(預留)
+│
+├── models/                          # 資料模型
+│   ├── __init__.py
+│   ├── user.py                     # 使用者模型
+│   ├── record.py                   # 訓練記錄模型
+│   └── ball.py                     # 球速記錄模型
+│
+├── utils/                           # 工具函數
+│   ├── __init__.py
+│   ├── imu_analysis.py             # IMU數據分析核心
+│   ├── data_processing.py          # 數據處理(切割、過濾等)
+│   ├── id_generator.py             # ID生成器
+│   └── image_loader.py             # 圖片載入工具
+│
+├── pages/                           # GUI頁面
+│   ├── __init__.py
+│   ├── base_page.py                # 頁面基類
+│   ├── login_page.py               # 登入頁面
+│   ├── register_page.py            # 註冊頁面
+│   ├── home_page.py                # 首頁
+│   ├── offline_training_page.py    # 離線訓練頁面
+│   ├── realtime_page.py            # 即時測評頁面
+│   ├── upload_analysis_page.py     # 上傳分析選單頁面
+│   ├── offline_data_upload_page.py # 離線數據上傳頁面
+│   ├── ball_speed_upload_page.py   # 球速上傳頁面
+│   ├── overall_report_page.py      # 總體分析報告頁面
+│   ├── history_page.py             # 歷史記錄頁面
+│   └── detail_page.py              # 詳細資料頁面
+│
+├── services/                        # 業務邏輯層
+│   ├── __init__.py
+│   ├── auth_service.py             # 認證服務
+│   ├── training_service.py         # 訓練數據服務
+│   └── report_service.py           # 報告生成服務
+│
+└── assets/                          # 資源文件
+    └── README.md
+```
+
+## 模組化說明
+
+### 1. database/ - 資料庫抽象層
+將資料庫操作抽象化,方便未來切換資料庫:
+
+**base_db.py** - 定義抽象接口
+**mongodb_handler.py** - MongoDB具體實現
+**firebase_handler.py** - Firebase具體實現(未來)
+
+### 2. models/ - 資料模型
+定義數據結構,與資料庫無關:
+
+**user.py** - 使用者相關
+**record.py** - 訓練記錄相關
+**ball.py** - 球速記錄相關
+
+### 3. utils/ - 工具函數
+獨立的工具函數,可重複使用:
+
+**imu_analysis.py** - IMU分析核心邏輯
+**data_processing.py** - 數據切割、過濾
+**id_generator.py** - ID生成邏輯
+**image_loader.py** - 圖片處理
+
+### 4. pages/ - GUI頁面
+每個頁面獨立一個文件:
+
+**base_page.py** - 定義頁面基類
+其他頁面繼承基類,專注於UI邏輯
+
+### 5. services/ - 業務邏輯層
+連接UI和資料庫的中間層:
+
+**auth_service.py** - 登入/註冊邏輯
+**training_service.py** - 訓練數據CRUD
+**report_service.py** - 報告生成邏輯
+
+## 優點
+
+1. **關注點分離**: 每個模組職責單一
+2. **易於測試**: 可獨立測試每個模組
+3. **易於維護**: 修改某功能不影響其他部分
+4. **易於擴展**: 新增頁面/功能很容易
+5. **資料庫獨立**: 切換資料庫只需修改database層
+6. **重用性高**: 工具函數可在多處使用
+
+## 遷移步驟
+
+1. 建立新的資料夾結構
+2. 建立所有 __init__.py 文件
+3. 逐步將代碼分離到對應模組
+4. 修改import路徑
+5. 測試每個模組
+6. 整合測試
+
+## 下一步
+
+我將為你生成:
+1. 資料庫抽象層代碼
+2. 重構後的主要模組
+3. 頁面分離範例
+4. config.py 配置文件
+
+這樣未來切換到Firebase只需:
+1. 實現 firebase_handler.py
+2. 修改 config.py 的資料庫選擇
+3. 不需要修改任何頁面代碼!
